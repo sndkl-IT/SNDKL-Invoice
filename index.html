@@ -60,7 +60,16 @@ table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px}.inv
  .footnote{order:5;background:#211918;color:#fff;border:0;margin: auto -7mm 0;padding:3mm 4mm 2.5mm;font-size:8px;line-height:1.6;min-height:14mm;display:flex;align-items:center;justify-content:center;flex-direction:column}
  .footnote:after{content:"bukan menjadi tanggung jawab kami"}
  .footnote{font-size:0}.footnote:before{content:"Barang pesanan yang tidak diambil dalam jangka waktu lebih dari 30 hari";font-size:8px}
- .meta{order:2}.contact-strip{order:3}.invhead{order:1}
+ .invoice{display:flex;flex-direction:column}
+ .invhead{order:1!important}.meta{order:2!important}.contact-strip{order:3!important}
+ .invtable-wrap{order:4!important}.under-table{order:5!important}.signatures{order:6!important}.footnote{order:7!important}
+ @media print{
+  .invoice{width:210mm!important;height:297mm!important;max-width:none!important;min-height:297mm!important;aspect-ratio:auto!important;padding:7mm 7mm 0!important;border:1px solid #28201f!important;box-shadow:none!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
+  .invhead{order:1!important}.meta{order:2!important}.contact-strip{order:3!important}
+  .invtable-wrap{order:4!important;height:112mm!important;min-height:112mm!important}.under-table{order:5!important}.signatures{order:6!important}.footnote{order:7!important;margin-left:-7mm!important;margin-right:-7mm!important}
+  .invoice th{background:#211918!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ }
+ .meta{order:0}.contact-strip{order:2}.invhead{order:1}.invtable-wrap{order:3}.under-table{order:4}.signatures{order:5}.footnote{order:6}
  @media(max-width:950px){.invoice{max-width:760px}}
  @media(max-width:560px){.invoice{padding:5mm 4mm 0;min-height:0;aspect-ratio:210/297}.invhead{grid-template-columns:42% 58%;min-height:42mm}.logo-mark{width:27mm;height:27mm}.invbrand{font-size:13px}.meta{align-items:flex-end;gap:2mm}.meta div{width:62mm;grid-template-columns:17mm 3mm 42mm;font-size:9px}.contact-strip{gap:2mm;font-size:6.5px}.contact-icon{width:4mm;height:4mm;font-size:6px}.invtable-wrap{height:112mm;min-height:112mm}.invoice th{font-size:8px;padding:2.5mm 1mm}.invoice td{font-size:8px;padding:4mm 1.5mm}.under-table{margin-top:5mm}.signatures{width:72%;font-size:8px}.footnote{margin-left:-4mm;margin-right:-4mm}}
  @page{size:A4 portrait;margin:0}
@@ -129,11 +138,10 @@ table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px}.inv
   <article class="invoice" id="invoice">
    <header class="invhead">
     <div class="logoarea"><svg class="logo-mark" viewBox="0 0 100 120" role="img" aria-label="Logo SANDIKALE"><g fill="#211918"><path d="M22 5 38 21 50 9 66 25 54 37 68 51 82 37 96 51 80 67 66 53 52 67 66 81 52 95 38 81 24 95 10 81 24 67 10 53 24 39 38 53 50 41 36 27Z"/><path d="M38 21 52 35 38 49 24 35Z"/><path d="M52 67 66 81 52 95 38 81Z"/><path d="M24 95 38 109 24 123 10 109Z" transform="translate(0,-10)"/><path d="M66 81 80 95 66 109 52 95Z" transform="translate(0,-10)"/></g></svg><div class="invbrand">SANDIKALE<small>DESIGN &amp; PRODUCTION</small></div></div>
-    <div></div>
+    <section class="meta">
+     <div><b>Tanggal</b><span>:</span><span id="pDate">—</span></div><div><b>Pemesan</b><span>:</span><span id="pCustomer">—</span></div><div><b>Telp</b><span>:</span><span id="pPhone">—</span></div>
+    </section>
    </header>
-   <section class="meta">
-    <div><b>Tanggal</b><span>:</span><span id="pDate">—</span></div><div><b>Pemesan</b><span>:</span><span id="pCustomer">—</span></div><div><b>Telp</b><span>:</span><span id="pPhone">—</span></div>
-   </section>
    <div class="contact-strip"><span class="contact-item"><i class="contact-icon">◎</i> @_sandikale</span><span class="contact-item"><i class="contact-icon">◉</i> +62 822-6641-2844</span><span class="contact-item"><i class="contact-icon">✉</i> sandikalestore@gmail.com</span></div>
    <div class="invtable-wrap">
     <svg class="watermark" viewBox="0 0 100 120"><g fill="#211918"><path d="M22 5 38 21 50 9 66 25 54 37 68 51 82 37 96 51 80 67 66 53 52 67 66 81 52 95 38 81 24 95 10 81 24 67 10 53 24 39 38 53 50 41 36 27Z"/><path d="M38 21 52 35 38 49 24 35Z"/><path d="M52 67 66 81 52 95 38 81Z"/></g></svg>
