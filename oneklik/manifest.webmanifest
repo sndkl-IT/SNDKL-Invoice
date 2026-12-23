@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "SANDIKALE ONE KLIK",
+  "short_name": "SANDIKALE",
+  "description": "Portal pusat aplikasi SANDIKALE",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d0e10",
+  "theme_color": "#101114",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "assets/ikon-sandikale-oneklik.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
