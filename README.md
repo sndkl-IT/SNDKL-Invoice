@@ -1,20 +1,14 @@
-# SANDIKALE Invoice Scanner
+# SANDIKALE - Invoice
 
-Aplikasi invoice A4 dan pembaca nota untuk SANDIKALE – Design & Production.
+Invoice instan SANDIKALE Design & Production. Versi aplikasi mengikuti paket ZIP yang diberikan.
 
-## Fitur
-- Layout invoice A4 mengikuti desain referensi SANDIKALE: logo, tanggal/pemesan/telepon, kontak, tabel lima kolom, watermark, total/DP/sisa, tanda tangan, dan footer.
-- Editor rincian pesanan dengan nama/varian, QTY, satuan, harga satuan, dan jumlah.
-- Jumlah otomatis dari QTY × harga; jumlah manual dapat dipertahankan dan baris berbeda ditandai untuk diperiksa.
-- Scan JPG, PNG, WEBP, dan PDF multi-halaman. PDF teks dibaca langsung terlebih dahulu, lalu OCR Tesseract untuk halaman scan/gambar.
-- Vision LLM opsional untuk nota buram.
-- Draft disimpan di localStorage browser.
-- Cetak atau simpan PDF ukuran A4.
+## GitHub Pages
+- File utama: `index.html`
+- File `.nojekyll` disertakan untuk publikasi aset statis.
+- Workflow GitHub Actions pada `.github/workflows/deploy-pages.yml` dipertahankan agar deployment otomatis tetap berjalan.
 
-## Deploy
-GitHub Actions otomatis menerbitkan branch main ke GitHub Pages. Situs: https://sndkl-it.github.io/SNDKL-Invoice/
-
-## Privasi
-OCR lokal berjalan di browser. Jika Vision LLM digunakan, gambar nota dikirim ke endpoint yang dimasukkan. Jangan memasukkan API key produksi pada situs statis publik; gunakan backend/proxy tepercaya. Draft hanya tersimpan di browser/perangkat saat ini, belum tersinkron ke database cloud.
-
-Periksa semua hasil OCR sebelum menerbitkan invoice.
+## Catatan
+- Membutuhkan koneksi internet untuk memuat PDF.js, Tesseract.js, dan font.
+- Hasil OCR perlu diperiksa sebelum invoice dicetak.
+- Draft dan nomor nota tersimpan di browser masing-masing.
+- Jangan memasukkan API key atau foto nota pelanggan ke repositori.
