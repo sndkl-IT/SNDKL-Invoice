@@ -25,7 +25,7 @@ button.alt{background:#f6d5cf}button:disabled{opacity:.5}
 .ic{width:4.200mm;height:4.200mm;margin-right:1.500mm;vertical-align:-1mm;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* lembar nota */
 #wrap{overflow:hidden}
-#sheet{width:210mm;min-height:296mm;background:#fff;color:var(--ink);padding:11mm 0 0;display:flex;flex-direction:column;box-shadow:0 4px 24px #0002;font-family:'Segoe UI',system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#sheet{width:210mm;min-height:297mm;background:#fff;color:var(--ink);padding:11mm 0 0;display:flex;flex-direction:column;box-shadow:0 4px 24px #0002;font-family:'Segoe UI',system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .pad{padding:0 8mm}.top{display:flex;justify-content:space-between;align-items:start}
 #plogo{width:48mm;height:40mm;object-fit:contain;object-position:left}
 .meta td{padding:2px 5px;font-size:15px;vertical-align:top}.meta{margin-top:7mm}
@@ -62,7 +62,7 @@ table.it{width:100%;border-collapse:collapse;table-layout:fixed;border:1px solid
 <label>Ganti logo<input id="logo" type="file" accept="image/*"></label></section>
 <section><h2>Rincian pesanan</h2><small>Isi QTY dan harga satuan, jumlah dan total dihitung otomatis. Kotak merah perlu dicek.</small>
 <div id="items"></div><button id="add" class="alt">Tambah baris</button><strong id="ringkas" aria-live="polite"></strong></section>
-<div class="row"><button id="savepdf">Simpan PDF</button><button id="print" class="alt">Cetak</button><button id="reset" class="alt">Reset</button></div>
+<div class="row"><button id="savepdf">Simpan PDF A4 (Tajam)</button><button id="print" class="alt">Cetak</button><button id="reset" class="alt">Reset</button></div>
 </div>
 <div id="wrap"><div id="sheet">
 <div class="pad top"><div><img id="plogo" alt="Logo SANDIKALE"></div><table class="meta"><tr><td>No. Nota</td><td>:</td><td id="vno"></td></tr><tr><td>Tanggal</td><td>:</td><td id="vtgl"></td></tr><tr><td>Pemesan</td><td>:</td><td id="vnama"></td></tr><tr><td>Telp</td><td>:</td><td id="vtelp"></td></tr></table></div>
@@ -208,7 +208,7 @@ $('add').onclick=()=>{S.items.push(blank());editor();preview()};
 $('demo').onclick=()=>{S={...S,tgl:'2026-12-22',nama:'PELANGGAN CONTOH',telp:'0800-0000-0000',dp:'',items:[['hitam',11],['biru',20]].map(([w,q])=>({nama:'Cotton Premium 24s\n( '+w+' )',qty:String(q),unit:'pcs',harga:'85000',jumlah:''}))};sync()};
 let armed;$('reset').onclick=e=>{const b=e.target;if(!armed){b.textContent='Ketuk lagi untuk menghapus';armed=setTimeout(()=>{armed=0;b.textContent='Reset'},3000);return}clearTimeout(armed);armed=0;b.textContent='Reset';S={...fresh(),logo:S.logo,no:S.no,sig:S.sig};files=[];$('raw').value='';note('');sync()};
 $('print').onclick=()=>{S.sig=sig();save();window.print()};
-$('savepdf').onclick=async()=>{if(busy)return;if(!window.html2canvas||!window.jspdf?.jsPDF){note('Mesin PDF belum termuat. Periksa koneksi internet lalu coba lagi.',1);return}const b=$('savepdf'),sheet=$('sheet'),oldZoom=sheet.style.zoom;b.disabled=true;try{load('Menyiapkan seluruh nota…');S.sig=sig();save();const filename=('Invoice-SANDIKALE-'+(S.no||'nota')).replace(/[^a-zA-Z0-9_-]/g,'-')+'.pdf';const clone=sheet.cloneNode(true);clone.style.zoom='1';clone.style.width='210mm';clone.style.height='auto';clone.style.minHeight='0';clone.style.maxHeight='none';clone.style.overflow='visible';clone.style.boxShadow='none';clone.style.margin='0';clone.style.position='fixed';clone.style.left='-100000px';clone.style.top='0';clone.style.flex='none';document.body.appendChild(clone);try{await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const canvas=await html2canvas(clone,{scale:2.5,useCORS:true,backgroundColor:'#ffffff',logging:false,windowWidth:794,scrollX:0,scrollY:0});if(!canvas.width||!canvas.height)throw Error('Isi nota kosong atau gagal dirender.');const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a5',orientation:'portrait',compress:true});const pageW=pdf.internal.pageSize.getWidth(),pageH=pdf.internal.pageSize.getHeight(),pad=5,ratio=Math.min((pageW-2*pad)/canvas.width,(pageH-2*pad)/canvas.height),w=canvas.width*ratio,h=canvas.height*ratio,x=(pageW-w)/2,y=(pageH-h)/2;pdf.addImage(canvas.toDataURL('image/jpeg',0.96),'JPEG',x,y,w,h,undefined,'FAST');pdf.save(filename)}finally{clone.remove()}note('PDF A5 berhasil dibuat. Seluruh nota dipaskan secara proporsional dan dipusatkan pada halaman. Periksa folder unduhan browser.')}catch(err){note('Gagal membuat PDF: '+(err&&err.message?err.message:'kesalahan tidak diketahui'),1)}finally{sheet.style.zoom=oldZoom;load('');b.disabled=false}};
+$('savepdf').onclick=()=>{if(busy)return;S.sig=sig();save();note('Dialog cetak dibuka. Pilih “Simpan sebagai PDF”, ukuran kertas A4, skala 100%, margin Tidak ada, dan aktifkan Grafik latar belakang bila tersedia. Teks dan garis akan tetap tajam karena PDF dibuat langsung oleh browser, bukan gambar.');window.print()};
 let title=document.title;
 addEventListener('beforeprint',()=>{load('');S.sig=sig();save();document.title='Nota '+S.no});
 addEventListener('afterprint',()=>{document.title=title});
