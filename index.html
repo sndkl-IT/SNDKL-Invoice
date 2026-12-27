@@ -62,7 +62,7 @@ table.it{width:100%;border-collapse:collapse;table-layout:fixed;border:1px solid
 <label>Ganti logo<input id="logo" type="file" accept="image/*"></label></section>
 <section><h2>Rincian pesanan</h2><small>Isi QTY dan harga satuan, jumlah dan total dihitung otomatis. Kotak merah perlu dicek.</small>
 <div id="items"></div><button id="add" class="alt">Tambah baris</button><strong id="ringkas" aria-live="polite"></strong></section>
-<div class="row"><button id="savepdf">Simpan PDF A4 (Tajam)</button><button id="print" class="alt">Cetak</button><button id="reset" class="alt">Reset</button></div>
+<div class="row"><button id="savepdf">Simpan PDF A4 (Sesuai Tampilan)</button><button id="print" class="alt">Cetak</button><button id="reset" class="alt">Reset</button></div>
 </div>
 <div id="wrap"><div id="sheet">
 <div class="pad top"><div><img id="plogo" alt="Logo SANDIKALE"></div><table class="meta"><tr><td>No. Nota</td><td>:</td><td id="vno"></td></tr><tr><td>Tanggal</td><td>:</td><td id="vtgl"></td></tr><tr><td>Pemesan</td><td>:</td><td id="vnama"></td></tr><tr><td>Telp</td><td>:</td><td id="vtelp"></td></tr></table></div>
@@ -210,47 +210,7 @@ $('demo').onclick=()=>{S={...S,tgl:'2026-12-22',nama:'PELANGGAN CONTOH',telp:'08
 let armed;$('reset').onclick=e=>{const b=e.target;if(!armed){b.textContent='Ketuk lagi untuk menghapus';armed=setTimeout(()=>{armed=0;b.textContent='Reset'},3000);return}clearTimeout(armed);armed=0;b.textContent='Reset';S={...fresh(),logo:S.logo,no:S.no,sig:S.sig};files=[];$('raw').value='';note('');sync()};
 $('print').onclick=()=>{S.sig=sig();save();window.print()};
 
-async function createEditablePDF(){
- if(!window.PDFLib)throw Error('Pustaka PDF editable belum termuat. Periksa koneksi internet.');
- const {PDFDocument,StandardFonts,rgb}=PDFLib,pdf=await PDFDocument.create(),page=pdf.addPage([595.28,841.89]),form=pdf.getForm(),font=await pdf.embedFont(StandardFonts.Helvetica),bold=await pdf.embedFont(StandardFonts.HelveticaBold);
- const ink=rgb(.14,.10,.09),muted=rgb(.45,.4,.38),white=rgb(1,1,1),W=595.28;
- const txt=(s,x,y,size=9,b=false,color=ink)=>page.drawText(String(s??''),{x,y,size,font:b?bold:font,color});
- const line=(x1,y1,x2,y2,color=ink,width=.7)=>page.drawLine({start:{x:x1,y:y1},end:{x:x2,y:y2},thickness:width,color});
- const field=(name,value,x,y,w,h,size=9)=>{const f=form.createTextField(name);f.setText(String(value??''));f.addToPage(page,{x,y,width:w,height:h,font,borderWidth:0,backgroundColor:white,textColor:ink,fontSize:size});return f};
- // Frame and brand area
- page.drawRectangle({x:14,y:14,width:567,height:814,borderColor:ink,borderWidth:.8});
- try{const data=(S.logo||LOGO).split(',')[1],bytes=Uint8Array.from(atob(data),ch=>ch.charCodeAt(0));const im=(S.logo||LOGO).includes('image/jpeg')?await pdf.embedJpg(bytes):await pdf.embedPng(bytes);page.drawImage(im,{x:32,y:690,width:125,height:112})}catch{txt('SANDIKALE',34,755,18,true);txt('DESIGN & PRODUCTION',35,741,7)}
- txt('No. Nota',335,780,9);txt(':',390,780);field('invoice_no',S.no,405,773,155,18,10);
- txt('Tanggal',335,755,9);txt(':',390,755);field('tanggal',S.tgl?new Date(S.tgl+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'',405,748,155,18,10);
- txt('Pemesan',335,730,9);txt(':',390,730);field('pemesan',S.nama,405,723,155,18,10);
- txt('Telp',335,705,9);txt(':',390,705);field('telepon',S.telp,405,698,155,18,10);
- txt('@_sandikale',32,674,8,true);txt('+62 822-6641-2844',175,674,8,true);txt('sandikalestore@gmail.com',335,674,8,true);
- txt('Dusun Penangke, Desa Sesaot, Narmada, Lombok Barat, NTB',32,655,7,false,muted);
- // Table header
- const left=32,right=563,top=626,bottom=290,cols=[32,70,340,405,480,563];
- page.drawRectangle({x:left,y:top-34,width:right-left,height:34,color:ink});
- const heads=['NO','RINCIAN PESANAN','QTY','HARGA SATUAN','JUMLAH'];
- for(let i=0;i<5;i++)txt(heads[i],cols[i]+4,top-21,[8,8,8,7,8][i],true,white);
- for(const x of cols)line(x,bottom,x,top,ink,.7);line(left,top,right,top);line(left,bottom,right,bottom);
- const rowH=Math.min(46,(top-34-bottom)/Math.max(1,S.items.length));
- S.items.forEach((it,i)=>{const y=top-39-i*rowH;field('item_'+(i+1)+'_description',it.nama,cols[1]+3,y-rowH+8,cols[2]-cols[1]-7,rowH-10,9);field('item_'+(i+1)+'_qty',(it.qty?it.qty+' '+(it.unit||'pcs'):''),cols[2]+2,y-rowH+8,cols[3]-cols[2]-4,rowH-10,8);field('item_'+(i+1)+'_unit_price',it.harga?rp(num(it.harga)):'',cols[3]+2,y-rowH+8,cols[4]-cols[3]-4,rowH-10,8);field('item_'+(i+1)+'_amount',total(it)?rp(total(it)):'',cols[4]+2,y-rowH+8,cols[5]-cols[4]-4,rowH-10,8);});
- // Totals and signatures
- const sum=S.items.reduce((a,i)=>a+total(i),0),dp=num(S.dp);
- txt('TOTAL:',398,255,13,true);field('total',rp(sum),452,248,108,20,10);
- txt('DP:',426,231,13,true);field('dp',dp?rp(dp):'Rp.',452,224,108,20,10);
- txt('SISA:',414,207,13,true);field('sisa',rp(sum-dp),452,200,108,20,10);
- txt('Tanda Terima',75,220,10);txt('Hormat kami',245,220,10);
- line(48,168,175,168,ink,.6);line(220,168,345,168,ink,.6);
- txt('(                         )',62,150,9);txt('(                         )',234,150,9);
- page.drawRectangle({x:14,y:14,width:567,height:35,color:ink});
- txt('Barang pesanan yang tidak diambil dalam jangka waktu lebih dari 30 hari',115,34,8,true,white);
- txt('bukan menjadi tanggung jawab kami',205,22,8,true,white);
- form.updateFieldAppearances(font);
- const bytes=await pdf.save({useObjectStreams:false}),blob=new Blob([bytes],{type:'application/pdf'}),url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download=('Invoice-SANDIKALE-'+(S.no||'nota')).replace(/[^a-zA-Z0-9_-]/g,'-')+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
-}
-
-$('savepdf').onclick=async()=>{if(busy)return;S.sig=sig();save();const b=$('savepdf');b.disabled=true;load('Membuat PDF editable…');try{await createEditablePDF();note('PDF editable berhasil dibuat. Buka di Adobe Acrobat atau pembaca PDF yang mendukung formulir untuk mengubah teks dan angka.')}catch(e){note('Gagal membuat PDF editable: '+(e.message||e),1)}finally{load('');b.disabled=false}};
+$('savepdf').onclick=()=>{if(busy)return;S.sig=sig();save();note('Pilih Simpan sebagai PDF pada dialog cetak. Hasil memakai desain asli nota, termasuk font, warna, logo, tabel, dan posisi elemen. Untuk mengubah teks setelah tersimpan, gunakan fitur Edit PDF di aplikasi editor PDF.');window.print()};
 let title=document.title;
 addEventListener('beforeprint',()=>{load('');S.sig=sig();save();document.title='Nota '+S.no});
 addEventListener('afterprint',()=>{document.title=title});
