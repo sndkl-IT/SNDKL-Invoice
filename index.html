@@ -36,8 +36,12 @@ table.it{width:100%;border-collapse:collapse;table-layout:fixed;border:1px solid
 .it th{background:var(--ink);color:#fff;padding:3mm 1mm;font-size:15px}
 .it td{border:solid var(--ink);border-width:0 1px;padding:2mm;vertical-align:top;font-size:13px;white-space:pre-line;overflow-wrap:anywhere;height:1px}
 .it tr.fill td{height:auto}.it tr{break-inside:avoid}.r{text-align:right}
-.foot{display:flex;justify-content:space-between;margin-top:5mm;break-inside:avoid}
-.sign{display:flex;gap:24mm;text-align:center;padding:10mm 6mm 0;font-size:13px}.sign p+p{margin-top:13mm;white-space:pre}
+.foot{display:flex;justify-content:space-between;align-items:flex-start;gap:8mm;margin-top:5mm;break-inside:avoid}
+.sign{display:flex;flex:1;justify-content:space-evenly;align-items:flex-start;gap:8mm;text-align:center;padding:5mm 2mm 0;font-size:13px}
+.sign>div{width:38mm;min-width:0}
+.sign p:first-child{font-weight:600;white-space:nowrap}
+.sign p+p{margin-top:19mm;white-space:nowrap;letter-spacing:.3px}
+.sum{flex:none;margin-top:0}
 .sum td{font-size:16px;font-weight:700;text-align:right;padding:0 2px}.sum td+td{border-bottom:1px solid var(--ink);min-width:32mm;font-size:13px}
 .note{margin-top:auto;background:var(--ink);color:#fff;text-align:center;padding:4mm;font-size:11px;font-weight:600;break-inside:avoid}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:10px}}
@@ -69,7 +73,7 @@ table.it{width:100%;border-collapse:collapse;table-layout:fixed;border:1px solid
 <div class="pad contact"><span><svg class="ic" viewBox="0 0 24 24" role="img" aria-label="Instagram"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>@_sandikale</span><span><svg class="ic" viewBox="0 0 24 24" role="img" aria-label="WhatsApp"><path d="M3 21l1.6-4.7A9 9 0 1 1 8 19.5z"/><path d="M9 8c-1 4 3 8 7 7l.5-1.800-2.300-1-1 1.200c-1.500-.600-2.500-1.600-3-3l1.100-1-1-2.300z"/></svg>+62 822-6641-2844</span><span><svg class="ic" viewBox="0 0 24 24" role="img" aria-label="Email"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>sandikalestore@gmail.com</span></div>
 <div class="pad" style="font-size:11px;margin:-1mm 0 3mm"><svg class="ic" viewBox="0 0 24 24" role="img" aria-label="Lokasi"><path d="M12 22s7-6.200 7-12a7 7 0 0 0-14 0c0 5.800 7 12 7 12z"/><circle cx="12" cy="10" r="2.500"/></svg>Dusun Penangke, Desa Sesaot, Narmada, Lombok Barat, NTB</div>
 <div class="pad"><div id="tb"><table class="it"><colgroup><col style="width:7%"><col style="width:32%"><col style="width:12%"><col style="width:25%"><col style="width:24%"></colgroup><thead><tr><th>NO</th><th>RINCIAN PESANAN</th><th>QTY</th><th>HARGA SATUAN</th><th>JUMLAH</th></tr></thead><tbody id="body"></tbody></table></div></div>
-<div class="pad foot"><div class="sign"><div><p>Tanda Terima</p><p>(                    )</p></div><div><p>Hormat kami</p><p>(                    )</p></div></div>
+<div class="pad foot"><div class="sign"><div><p>Tanda Terima</p><p>________________</p></div><div><p>Hormat Kami</p><p>________________</p></div></div>
 <table class="sum"><tr><td>TOTAL:</td><td id="vtot"></td></tr><tr><td>DP:</td><td id="vdp"></td></tr><tr><td>SISA:</td><td id="vsisa"></td></tr></table></div>
 <div style="height:8mm"></div>
 <div class="note">Barang pesanan yang tidak diambil dalam jangka waktu lebih dari 30 hari<br>bukan menjadi tanggung jawab kami</div>
